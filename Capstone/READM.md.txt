@@ -1,0 +1,56 @@
+# Automated EDA Web App
+
+## Developed By
+
+**Sayeda Insharah**
+
+## Overview
+
+This web application automates Exploratory Data Analysis (EDA) for any CSV dataset. Users can upload a CSV file, and the app automatically displays key dataset information, summary statistics, missing values, and visualizations.
+
+## Features
+
+- Upload any CSV file
+- Preview the dataset
+- Display dataset shape (rows and columns)
+- Show column names
+- Display data types
+- Missing value analysis
+- Duplicate row count
+- Numeric summary statistics
+- Correlation heatmap
+- Histogram for numeric columns
+- Boxplot for numeric columns
+- Count plot for categorical columns
+- Automatic insight generation
+- Download summary statistics as a CSV file
+
+## Technologies Used
+
+- Python
+- Streamlit
+- Pandas
+- Matplotlib
+- Seaborn
+
+## How to Run
+
+1. Install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+2. Run the application:
+
+```bash
+streamlit run app.py
+```
+
+3. Open the browser using the local URL displayed in the terminal.
+
+## Limitations
+
+- Supports CSV files only.
+- Visualizations are generated based on available numeric and categorical columns.
+- Automatic insights are basic and intended for quick exploratory analysis.

@@ -1,0 +1,16 @@
+# Practical 2: Descriptive Statistics & Outlier Detection
+
+## Objective
+To calculate descriptive statistics and identify outliers using Excel.
+
+## Tools Used
+- Microsoft Excel
+
+## Steps Performed
+1. Created a Stats Summary worksheet.
+2. Calculated Average, Median, Standard Deviation, and Quartiles.
+3. Applied Color Scale conditional formatting to Sales and Profit.
+4. Highlighted negative Profit values using Conditional Formatting.
+
+## Conclusion
+Descriptive statistics summarize the dataset, while conditional formatting helps identify trends and anomalies such as negative profits.

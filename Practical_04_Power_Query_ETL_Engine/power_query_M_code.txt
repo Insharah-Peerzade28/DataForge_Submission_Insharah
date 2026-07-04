@@ -1,0 +1,11 @@
+let
+    Source = Excel.Workbook(File.Contents("D:\DataForge_Submission_Insharah\Practical_01_Excel_Cleaning\dataset_cleaned.xlsx"), null, true),
+    #"dataset_raw (1)_Sheet" = Source{[Item="dataset_raw (1)",Kind="Sheet"]}[Data],
+    #"Promoted Headers" = Table.PromoteHeaders(#"dataset_raw (1)_Sheet", [PromoteAllScalars=true]),
+    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Row ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type any}, {"Ship Date", type any}, {"Ship Mode", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}, {"Country/Region", type text}, {"City", type text}, {"State/Province", type text}, {"Postal Code", type any}, {"Region", type text}, {"Product ID", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}}),
+    #"Replaced Errors" = Table.ReplaceErrorValues(#"Changed Type", {{"Profit", 0}}),
+    #"Split Column by Delimiter" = Table.SplitColumn(#"Replaced Errors", "Order ID", Splitter.SplitTextByEachDelimiter({"-"}, QuoteStyle.Csv, false), {"Order ID.1", "Order ID.2"}),
+    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Order ID.1", type text}, {"Order ID.2", type text}}),
+    #"Added Conditional Column" = Table.AddColumn(#"Changed Type1", "ProfitabilityProfi", each if [Profit] > 0 then "Profitable" else "loss")
+in
+    #"Added Conditional Column"

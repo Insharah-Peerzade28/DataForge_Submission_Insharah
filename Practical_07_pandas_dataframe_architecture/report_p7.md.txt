@@ -1,0 +1,68 @@
+# Practical 7: Pandas DataFrame Architecture
+
+## Aim
+To programmatically load and inspect a dataset using the Pandas DataFrame and analyze its structure, summary statistics, missing values, shape, and memory usage.
+
+## Problem Statement
+Programmatically load and inspect massive datasets that crash Excel.
+
+## Software Requirements
+- Python 3.x
+- Google Colab
+- Pandas Library
+
+## Procedure
+1. Import the Pandas library.
+2. Load the Excel/CSV dataset into a DataFrame named `df`.
+3. Display the first five rows using `df.head()`.
+4. Inspect the dataset using `df.info()`.
+5. Generate statistical summary using `df.describe()`.
+6. Check for missing values using `df.isnull().sum()`.
+7. Display the shape of the dataset using `df.shape`.
+8. Calculate the memory usage using `df.memory_usage(deep=True).sum()`.
+9. Save the inspection results to `data_info.txt`.
+
+## Program
+
+```python
+import pandas as pd
+
+# Load the dataset
+df = pd.read_excel("dataset_raw (1).csv.xlsx")
+
+# Display first five rows
+print(df.head())
+
+# Display dataset information
+df.info()
+
+# Statistical summary
+print(df.describe(include='all'))
+
+# Missing values
+print(df.isnull().sum())
+
+# Shape
+print("Shape:", df.shape)
+
+# Memory usage
+memory = df.memory_usage(deep=True).sum()
+print("Memory Usage:", memory, "bytes")
+print("Memory Usage:", round(memory/1024,2), "KB")
+print("Memory Usage:", round(memory/(1024**2),2), "MB")
+```
+
+## Concept
+A Pandas DataFrame is a two-dimensional, labeled data structure used for storing and analyzing tabular data efficiently. It supports vectorized operations, making it suitable for handling large datasets that are difficult to manage in spreadsheet applications like Excel. Data inspection functions such as `head()`, `info()`, `describe()`, and `isnull().sum()` help understand the dataset before performing further analysis.
+
+## Output
+- Displayed the first five rows of the dataset.
+- Displayed dataset information including column names and data types.
+- Generated statistical summary.
+- Identified missing values.
+- Displayed the dataset shape.
+- Displayed the total memory usage.
+- Saved the inspection results in `data_info.txt`.
+
+## Result
+The dataset was successfully loaded into a Pandas DataFrame and inspected using various DataFrame functions. The structure, summary statistics, missing values, shape, and memory usage were analyzed successfully.

@@ -1,0 +1,55 @@
+# Practical 8: Advanced Data Wrangling
+
+## Aim
+To clean, transform, and aggregate data using Pandas for reproducible data analysis.
+
+## Problem Statement
+Clean and reshape data using code for absolute reproducibility.
+
+## Software Requirements
+- Python 3.x
+- Google Colab
+- Pandas
+
+## Procedure
+1. Import the Pandas library.
+2. Load the dataset into a DataFrame.
+3. Drop columns having more than 50% missing values.
+4. Fill remaining missing numerical values using the median.
+5. Group the data by Region.
+6. Calculate the average Sales for each Region.
+7. Export the aggregated data into a CSV file.
+
+## Program
+
+```python
+import pandas as pd
+
+df = pd.read_excel("dataset_raw (1).csv.xlsx")
+
+# Drop columns with more than 50% missing values
+threshold = len(df) * 0.5
+df = df.dropna(axis=1, thresh=threshold)
+
+# Fill missing numerical values
+numeric_columns = df.select_dtypes(include=['number']).columns
+df[numeric_columns] = df[numeric_columns].fillna(df[numeric_columns].median())
+
+# Group by Region and calculate average Sales
+region_sales = df.groupby("Region")["Sales"].mean().reset_index()
+
+# Export to CSV
+region_sales.to_csv("region_sales_aggregated.csv", index=False)
+```
+
+## Concept
+Data wrangling is the process of cleaning, transforming, and organizing raw data into a suitable format for analysis. Pandas provides powerful functions such as `dropna()`, `fillna()`, and `groupby()` to automate data preprocessing, ensuring reproducibility and consistency.
+
+## Output
+- Removed columns with more than 50% missing values.
+- Filled missing numerical values using the median.
+- Calculated average sales for each region.
+- Exported the aggregated results to `region_sales_aggregated.csv`.
+
+## Result
+The dataset was successfully cleaned and transformed. Missing values were handled appropriately, average sales were computed for each region, and the aggregated results were exported to a CSV file.

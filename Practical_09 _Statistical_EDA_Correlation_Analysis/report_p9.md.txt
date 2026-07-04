@@ -1,0 +1,66 @@
+# Practical 9: Statistical EDA & Correlation Analysis
+
+## Aim
+To analyze relationships among numerical variables using correlation analysis and measure the skewness of data distribution.
+
+## Problem Statement
+Find hidden mathematical relationships between variables.
+
+## Software Requirements
+- Python 3.x
+- Google Colab
+- Pandas
+- NumPy
+- SciPy
+
+## Procedure
+1. Import the required libraries.
+2. Load the dataset into a Pandas DataFrame.
+3. Filter only numerical columns.
+4. Generate the correlation matrix using `df.corr()`.
+5. Identify the pair of variables with the highest positive correlation.
+6. Calculate the skewness of the Sales column.
+7. Export the correlation matrix to a CSV file.
+
+## Program
+
+```python
+import pandas as pd
+from scipy.stats import skew
+
+# Load dataset
+df = pd.read_excel("dataset_raw (1).csv.xlsx")
+
+# Select numerical columns
+numerical_df = df.select_dtypes(include=['number'])
+
+# Correlation matrix
+correlation_matrix = numerical_df.corr()
+
+# Save to CSV
+correlation_matrix.to_csv("correlation_matrix.csv")
+
+# Highest positive correlation
+corr = correlation_matrix.unstack()
+corr = corr[corr.index.get_level_values(0) != corr.index.get_level_values(1)]
+corr = corr.drop_duplicates()
+highest = corr.sort_values(ascending=False)
+
+print(highest.head(1))
+
+# Skewness of Sales column
+print("Skewness:", skew(df["Sales"].dropna()))
+```
+
+## Concept
+Correlation measures the strength and direction of the relationship between two numerical variables. Values range from **-1 to +1**, where **+1** indicates a perfect positive correlation and **-1** indicates a perfect negative correlation. Skewness measures the asymmetry of a data distribution.
+
+## Output
+- Numerical columns extracted successfully.
+- Correlation matrix generated.
+- Highest positively correlated variables identified.
+- Skewness of the Sales column calculated.
+- Correlation matrix exported as `correlation_matrix.csv`.
+
+## Result
+The numerical variables were analyzed successfully using correlation analysis. The strongest positive correlation was identified, the skewness of the Sales column was measured, and the correlation matrix was exported to a CSV file.

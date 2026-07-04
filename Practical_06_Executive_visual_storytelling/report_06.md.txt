@@ -1,0 +1,17 @@
+# Practical 6 – Executive Visual Storytelling
+
+## Objective
+To design a single-page interactive executive dashboard for business decision-making.
+
+## Dashboard Components
+- KPI Card: Total Sales
+- KPI Card: Average Shipping Delay
+- KPI Card: Profit Margin %
+- Map: Sales by Country/Region
+- Scatter Plot: Sales vs. Profit by Sub-Category
+
+## Theme
+Applied a consistent Power BI theme for better visualization.
+
+## Outcome
+Created an executive dashboard that provides quick insights into sales performance, shipping efficiency, and profitability.

@@ -1,0 +1,22 @@
+# Practical 4: Power Query ETL Engine
+
+## Objective
+To automate data transformation using Power Query in Power BI.
+
+## Tools Used
+- Power BI Desktop
+
+## Procedure
+1. Imported the dataset into Power BI.
+2. Opened Power Query Editor.
+3. Promoted the first row as headers.
+4. Replaced errors in the dataset.
+5. Split the Order ID column using the "-" delimiter.
+6. Created a Conditional Column named "Profitability" with values "Profitable" and "Loss".
+7. Applied the changes using Close & Apply.
+
+## Concept
+Power Query provides an ETL (Extract, Transform, Load) process for cleaning and transforming data before analysis.
+
+## Result
+The dataset was successfully transformed and loaded into Power BI for further analysis.
